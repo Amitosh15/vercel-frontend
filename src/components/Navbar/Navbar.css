@@ -118,4 +118,16 @@ html {
     }
 }
 
-@media screen and (max-width: 430px) {}
+@media (max-width: 768px) {
+
+    /* Replace '.hamburger-menu' with the actual class or ID of your hamburger icon/button */
+    .navbar-toggle {
+        display: none;
+        /* This will hide the hamburger icon */
+    }
+
+    .navbar-logo {
+        margin: auto;
+        font-size: xx-large;
+    }
+}

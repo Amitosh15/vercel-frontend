@@ -54,10 +54,11 @@
     color: #00bfff;
 }
 
-.project-card p {
-    margin: 0 0 1.2rem 0;
+.project-description {
+    margin: 0 0 0.8rem 0;
     color: #bbb;
     font-size: 0.98rem;
+    line-height: 1.6;
 }
 
 .project-img {
@@ -72,7 +73,7 @@
 }
 
 .project-btn {
-    margin: 1rem 0 1.8rem 0;
+    margin: 0 0 1.2rem 0;
     background-color: #00bfff;
     color: #fff;
     padding: 0.6rem 1.5rem;
@@ -99,9 +100,9 @@
     background: linear-gradient(90deg, #ff00cc 0%, #00bfff 100%);
 }
 
-.project-languages {
-    margin-top: 0.7rem;
+.project-language {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 

@@ -8,14 +8,48 @@
   color: rgba(255, 255, 255, 0.87);
   background-color: #050414;
 
+  /* Enable smooth scrolling for anchor links */
+  scroll-behavior: smooth;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Ensure the body and html are not preventing scrolling */
+body,
+html {
+  overflow-x: hidden;
+  /* Prevent horizontal scrolling */
+  overflow-y: auto;
+  /* Allow vertical scrolling */
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* Media query to hide the hamburger menu on mobile screens */
+/* Adjust the max-width (e.g., 768px) to match your mobile breakpoint */
+@media (max-width: 768px) {
+
+  /* Replace '.hamburger-menu' with the actual class or ID of your hamburger icon/button */
+  .hamburger-menu {
+    display: none;
+    /* This will hide the hamburger icon */
+  }
+
+  /* If your navigation menu is normally hidden by the hamburger,
+     you might need to make it visible here for the single-page experience.
+     Replace '.nav-menu' with the actual class or ID of your navigation menu. */
+  /*
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    // Add other styling to make it always visible and stacked for mobile
+  }
+  */
 }

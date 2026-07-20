@@ -3,7 +3,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 import "./Navbar.css";
 import { Link } from "react-router-dom";
 
-const Navbar = () => {
+const Navbar = ({ isMobile }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
