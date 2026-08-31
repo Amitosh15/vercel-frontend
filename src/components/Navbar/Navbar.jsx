@@ -31,6 +31,9 @@ const Navbar = ({ isMobile }) => {
         <Link to={"/education"} onClick={closeMenu}>
           <li>Education</li>
         </Link>
+        <Link to={"/experience"} onClick={closeMenu}>
+          <li>Experience</li>
+        </Link>
         <Link to={"/certification"} onClick={closeMenu}>
           <li>Certification</li>
         </Link>

@@ -80,19 +80,25 @@ html {
 }
 
 /* Mobile */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 600px) {}
 
-    .navbar {
-        justify-content: space-between;
+@media (max-width: 768px) {
+
+    /* Replace '.hamburger-menu' with the actual class or ID of your hamburger icon/button */
+    .navbar-toggle {
+        display: none;
+        /* This will hide the hamburger icon */
     }
 
-    .navbar-toggle {
-        display: flex;
-        align-items: center;
-        background: none;
-        border: none;
-        cursor: pointer;
-        z-index: 1100;
+    .navbar-logo {
+        margin: auto;
+        font-size: xx-large;
+    }
+}
+
+@media (max-width: 800px) {
+    .navbar {
+        justify-content: space-between;
     }
 
     .navbar-links {
@@ -115,19 +121,5 @@ html {
 
     .navbar-links.open {
         display: flex;
-    }
-}
-
-@media (max-width: 768px) {
-
-    /* Replace '.hamburger-menu' with the actual class or ID of your hamburger icon/button */
-    .navbar-toggle {
-        display: none;
-        /* This will hide the hamburger icon */
-    }
-
-    .navbar-logo {
-        margin: auto;
-        font-size: xx-large;
     }
 }

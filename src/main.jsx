@@ -8,6 +8,7 @@ import Skills from "./pages/Skills/Skills.jsx";
 import Projects from "./pages/Projects/Projects.jsx";
 import Contact from "./pages/Contact/Contact.jsx";
 import Certificate from "./pages/Certification/Certification.jsx";
+import Experience from "./pages/Experience/Experience.jsx";
 
 const appRouter = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/education",
         element: <Education />,
+      },
+      {
+        path: "/experience",
+        element: <Experience />,
       },
       {
         path: "/certification",
