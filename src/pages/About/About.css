@@ -72,22 +72,22 @@ p {
 
 /* Animation ------------------------------------------------------------- */
 .about-image {
-    animation: rightSlide 1s ease-out;
+    animation: rightSlide 1.1s ease-in-out;
 }
 
 .main-text {
-    animation: leftSlide 1s ease-out;
+    animation: leftSlide 1.1s ease-in-out;
 
 }
 
 @keyframes rightSlide {
     from {
-        transform: translateX(200px);
+        transform: translateY(200px);
         opacity: 0;
     }
 
     to {
-        transform: translateX(0);
+        transform: translateY(0);
         opacity: 1;
     }
 }
@@ -95,12 +95,12 @@ p {
 
 @keyframes leftSlide {
     from {
-        transform: translateX(-200px);
+        transform: translateY(200px);
         opacity: 0;
     }
 
     to {
-        transform: translateX(0);
+        transform: translateY(0);
         opacity: 1;
     }
 }
@@ -176,3 +176,11 @@ p {
         font-weight: 700;
     }
 }
+
+@media screen and (max-width: 376px) {
+    .about-container {
+        margin-bottom: 10rem;
+    }
+}
+
+@media screen and (max-width: 480px) {}

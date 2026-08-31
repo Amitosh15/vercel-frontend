@@ -4,7 +4,7 @@ const certificateData = [
   {
     title: "Full-Stack Web Development Certification",
     subtitle: "Udemy",
-    year: "2024",
+    year: "2025",
     description:
       "Completed a certification in full-stack web development, covering modern technologies such as React, Node.js, Express, and MongoDB.",
     certificateUrl:

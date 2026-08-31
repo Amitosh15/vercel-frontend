@@ -5,16 +5,17 @@ const projectData = [
   {
     title: "AI-Powered Event Decoration Booking & Management Platform",
     description:
-      "Developed a full-stack AI-powered platform for a balloon decoration business, enabling customers to browse event packages, interact with an AI assistant, and book services online. Implemented AI-driven customer support and business management agents using Google Gemini, improving customer engagement and reducing manual administrative effort. Enhanced software reliability by implementing automated end-to-end testing and CI/CD workflows, ensuring faster and more stable deployments.",
+      "A full-stack AI-powered platform for a balloon decoration business, enabling customers to browse event packages, interact with an AI assistant, and book services online. Implemented AI-driven customer support and business management agents using Google Gemini, improving customer engagement and reducing manual administrative effort. Enhanced software reliability by implementing automated end-to-end testing and CI/CD workflows, ensuring faster and more stable deployments.",
     link: "#",
     languages: [
-      "HTML",
-      "CSS",
-      "Bootstrap",
+      "HTML5",
+      "CSS3",
+      "Tailwind",
       "React",
       "Node",
       "Express",
       "MongoDb",
+      "Claude",
     ],
   },
   {
@@ -23,21 +24,21 @@ const projectData = [
       "A Full-Stack Business Management Web Application that integrates employee management, attendance tracking, leave management, and inventory operations into a single platform. Improved security through JWT-based authentication, custom middleware, protected routes, and secure login features. Implemented CI/CD pipelines to automate build, testing, and deployment processes for faster and more reliable releases. Delivered the project using Agile practices with Jira and enhanced development productivity using AI-powered tools such as GitHub Copilot and Claude Code.",
     languages: ["Wordpress", "Elementor", "Plugins"],
   },
-  {
-    title: "Full-stack E-commerce Clothing Platform",
-    description:
-      "A full-stack e-commerce clothing platform that provides a smooth and user-friendly shopping experience. Users can browse products, apply filters, manage shopping carts, and place orders securely. Built responsive and reusable frontend components using React and integrated REST APIs for seamless data communication between the frontend and backend.",
-    languages: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Tailwind",
-      "React",
-      "MongoDb",
-      "Node",
-      "Express",
-    ],
-  },
+  // {
+  //   title: "Full-stack E-commerce Clothing Platform",
+  //   description:
+  //     "A full-stack e-commerce clothing platform that provides a smooth and user-friendly shopping experience. Users can browse products, apply filters, manage shopping carts, and place orders securely. Built responsive and reusable frontend components using React and integrated REST APIs for seamless data communication between the frontend and backend.",
+  //   languages: [
+  //     "HTML",
+  //     "CSS",
+  //     "JavaScript",
+  //     "Tailwind",
+  //     "React",
+  //     "MongoDb",
+  //     "Node",
+  //     "Express",
+  //   ],
+  // },
 ];
 
 const Projects = () => {

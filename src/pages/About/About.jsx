@@ -12,17 +12,16 @@ const Home = () => {
             <span>Amitosh</span>
             <TypeAnimation
               sequence={[
-                "Fullstack Developer",
+                1000,
+                "Frontend Developer",
                 1000,
                 "MERN Stack Developer",
-                1000,
-                "Programmer",
                 1000,
               ]}
               wrapper="span"
               speed={50}
               style={{ fontSize: "2rem", display: "inline-block" }}
-              repeat={Infinity}
+              repeat={0}
               className="type-animation"
             />
             <p>
