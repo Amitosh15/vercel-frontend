@@ -29,35 +29,47 @@ const skillsList = [
 
 const Skills = () => {
   return (
-    <>
-      <section className="skills-container" id="skills">
-        <div className="heading">
-          <h2>SKILLS</h2>
-          <p>
-            Here are some of the technologies and tools I have experience with,
-            ranging from front-end development to back-end, databases, version
-            control.
-          </p>
-          <div className="skills-card">
-            {skillsList.map((skill, idx) => (
-              <motion.div
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.4,
-                  scale: { type: "spring", visualDuration: 0.4, bounce: 0.5 },
-                }}
-                className="skill-icon"
-                key={idx}
-              >
-                {skill.icon}
-                <span>{skill.name}</span>
-              </motion.div>
-            ))}
-          </div>
+    <section className="skills-container" id="skills">
+      <div className="heading">
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5 }}
+        >
+          SKILLS
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          Here are some of the technologies and tools I specialize in, ranging
+          from modern frontend frameworks to backend architectures, databases,
+          and version control systems.
+        </motion.p>
+        <div className="skills-card">
+          {skillsList.map((skill, idx) => (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.6, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.4,
+                delay: idx * 0.04,
+                scale: { type: "spring", stiffness: 260, damping: 20 },
+              }}
+              className="skill-icon"
+              key={idx}
+            >
+              {skill.icon}
+              <span>{skill.name}</span>
+            </motion.div>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

@@ -17,9 +17,14 @@
 }
 
 .about-container {
-    margin-top: 19vh;
-    padding: 2rem 0;
-    height: 65vh
+    padding-top: 140px;
+    padding-bottom: 4rem;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-margin-top: 100px;
+    box-sizing: border-box;
 }
 
 .about-content {
@@ -70,41 +75,6 @@ p {
     border-color: #00bfff;
 }
 
-/* Animation ------------------------------------------------------------- */
-.about-image {
-    animation: rightSlide 1.1s ease-in-out;
-}
-
-.main-text {
-    animation: leftSlide 1.1s ease-in-out;
-
-}
-
-@keyframes rightSlide {
-    from {
-        transform: translateY(200px);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-
-@keyframes leftSlide {
-    from {
-        transform: translateY(200px);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
 /* Responsiveness ------------------------------------------------------------- */
 
 @media screen and (max-width: 900px) {
@@ -141,8 +111,9 @@ p {
 
 @media screen and (max-width: 600px) {
     .about-container {
-        margin-top: 12vh;
-        padding: 1rem 0;
+        padding-top: 110px;
+        padding-bottom: 2rem;
+        min-height: auto;
     }
 
     .main-text {
@@ -179,7 +150,7 @@ p {
 
 @media screen and (max-width: 376px) {
     .about-container {
-        margin-bottom: 10rem;
+        padding-top: 100px;
     }
 }
 

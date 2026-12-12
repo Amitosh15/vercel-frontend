@@ -1,121 +1,114 @@
 .navbar {
     position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
     transition: top 0.3s;
-    /* left: 0; */
-    width: 100vw;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    background: rgba(34, 34, 34, 0.5);
-    backdrop-filter: blur(7px);
-    padding: 1rem 2rem;
+    background: rgba(13, 8, 31, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem 3rem;
     z-index: 1000;
     box-sizing: border-box;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.1);
 }
 
 .navbar-logo {
     color: #fff;
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #00bfff 0%, #ff00cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .navbar-links {
     display: flex;
-    gap: 22px;
+    gap: 24px;
     list-style: none;
     margin: 0;
     padding: 0;
-    transition: all 0.3s;
-    font-size: large;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    align-items: center;
 }
 
-/* remove underline for navbar links */
 .navbar-links a,
 .navbar-links a:link,
 .navbar-links a:visited {
     text-decoration: none;
-    color: inherit;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    transition: color 0.2s, text-shadow 0.2s;
 }
 
 .navbar-links a:hover,
 .navbar-links a:focus {
     text-decoration: none;
-    color: #38bdf8;
+    color: #00bfff;
+    text-shadow: 0 0 12px rgba(0, 191, 255, 0.6);
     outline: none;
-}
-
-.nav-btn {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1rem;
-    cursor: pointer;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: background 0.2s, color 0.2s;
-}
-
-.nav-btn:hover,
-.nav-btn:focus {
-    color: #38bdf8;
-    outline: none;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 /* Hamburger icon styles */
+.scroll-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00bfff 0%, #ff00cc 100%);
+    transform-origin: 0%;
+    z-index: 1002;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+}
+
 .navbar-toggle {
     display: none;
-    /* flex-direction: column; */
+    align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: none;
+    width: 36px;
+    height: 36px;
+    background: transparent;
     border: none;
     cursor: pointer;
     z-index: 1100;
-}
-
-/* Mobile */
-@media screen and (max-width: 600px) {}
-
-@media (max-width: 768px) {
-
-    /* Replace '.hamburger-menu' with the actual class or ID of your hamburger icon/button */
-    .navbar-toggle {
-        display: none;
-        /* This will hide the hamburger icon */
-    }
-
-    .navbar-logo {
-        margin: auto;
-        font-size: xx-large;
-    }
+    padding: 0;
 }
 
 @media (max-width: 800px) {
     .navbar {
-        justify-content: space-between;
+        padding: 1rem 1.5rem;
+    }
+
+    .navbar-toggle {
+        display: flex;
     }
 
     .navbar-links {
         position: absolute;
-        top: 67px;
+        top: 100%;
         left: 0;
         right: 0;
-        width: 100vw;
-        background: rgba(34, 34, 34, .9);
+        width: 100%;
+        background: rgba(13, 8, 31, 0.95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1.2rem;
-        padding: 2rem 0.5rem;
+        gap: 1.4rem;
+        padding: 2rem 1rem;
         border-radius: 0 0 16px 16px;
+        border-bottom: 1px solid rgba(0, 191, 255, 0.2);
         display: none;
-        transition: all 0.3s;
+        transition: all 0.3s ease;
         z-index: 1001;
     }
 

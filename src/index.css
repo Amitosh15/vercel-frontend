@@ -17,13 +17,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ensure the body and html are not preventing scrolling */
+/* Prevent horizontal overflow without trapping vertical scroll inside body */
 body,
 html {
-  overflow-x: hidden;
-  /* Prevent horizontal scrolling */
-  overflow-y: auto;
-  /* Allow vertical scrolling */
+  overflow-x: clip;
 }
 
 * {
@@ -32,24 +29,13 @@ html {
   box-sizing: border-box;
 }
 
-/* Media query to hide the hamburger menu on mobile screens */
-/* Adjust the max-width (e.g., 768px) to match your mobile breakpoint */
-@media (max-width: 768px) {
-
-  /* Replace '.hamburger-menu' with the actual class or ID of your hamburger icon/button */
-  .hamburger-menu {
-    display: none;
-    /* This will hide the hamburger icon */
-  }
-
-  /* If your navigation menu is normally hidden by the hamburger,
-     you might need to make it visible here for the single-page experience.
-     Replace '.nav-menu' with the actual class or ID of your navigation menu. */
-  /*
-  .nav-menu {
-    display: flex;
-    flex-direction: column;
-    // Add other styling to make it always visible and stacked for mobile
-  }
-  */
+/* Offset anchor and scroll targets for fixed navbar */
+section[id],
+.about-container,
+.education-container,
+.experience-container,
+.skills-container,
+.projects-container,
+.contact-container {
+  scroll-margin-top: 95px;
 }

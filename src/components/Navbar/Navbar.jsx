@@ -2,20 +2,45 @@ import { useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import "./Navbar.css";
 import { Link } from "react-router-dom";
+import { useScroll, useSpring, motion } from "motion/react";
 
-const Navbar = ({ isMobile }) => {
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
-  const closeMenu = () => setIsOpen(false);
+  const handleNavClick = (id) => {
+    setIsOpen(false);
+    if (id === "about") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <nav className="navbar">
-      <div className="navbar-logo">Amitosh</div>
+      <Link
+        to="/"
+        className="navbar-logo"
+        onClick={() => handleNavClick("about")}
+      >
+        Amitosh
+      </Link>
 
       {/* Hamburger button */}
       <button
         className="navbar-toggle"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Close navigation" : "Open navigation"}
+        type="button"
       >
         {isOpen ? (
           <FiX size={28} color="#fff" />
@@ -25,28 +50,45 @@ const Navbar = ({ isMobile }) => {
       </button>
 
       <ul className={`navbar-links${isOpen ? " open" : ""}`}>
-        <Link to={"/about"} onClick={closeMenu}>
-          <li>About</li>
-        </Link>
-        <Link to={"/education"} onClick={closeMenu}>
-          <li>Education</li>
-        </Link>
-        <Link to={"/experience"} onClick={closeMenu}>
-          <li>Experience</li>
-        </Link>
-        <Link to={"/certification"} onClick={closeMenu}>
-          <li>Certification</li>
-        </Link>
-        <Link to={"/skills"} onClick={closeMenu}>
-          <li>Skills</li>
-        </Link>
-        <Link to={"/projects"} onClick={closeMenu}>
-          <li>Projects</li>
-        </Link>
-        <Link to={"/contact"} onClick={closeMenu}>
-          <li>Contact</li>
-        </Link>
+        <li>
+          <Link to="/#about" onClick={() => handleNavClick("about")}>
+            About
+          </Link>
+        </li>
+        <li>
+          <Link to="/#education" onClick={() => handleNavClick("education")}>
+            Education
+          </Link>
+        </li>
+        <li>
+          <Link to="/#experience" onClick={() => handleNavClick("experience")}>
+            Experience
+          </Link>
+        </li>
+        <li>
+          <Link to="/#certification" onClick={() => handleNavClick("certification")}>
+            Certification
+          </Link>
+        </li>
+        <li>
+          <Link to="/#skills" onClick={() => handleNavClick("skills")}>
+            Skills
+          </Link>
+        </li>
+        <li>
+          <Link to="/#projects" onClick={() => handleNavClick("projects")}>
+            Projects
+          </Link>
+        </li>
+        <li>
+          <Link to="/#contact" onClick={() => handleNavClick("contact")}>
+            Contact
+          </Link>
+        </li>
       </ul>
+
+      {/* Top scroll progress indicator */}
+      <motion.div className="scroll-progress-bar" style={{ scaleX }} />
     </nav>
   );
 };

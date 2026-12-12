@@ -1,24 +1,27 @@
 import "./Experience.css";
+import { motion } from "motion/react";
 
 const experienceData = [
   {
     role: "MERN Stack Developer Intern",
-    company: "Internship Experience",
+    company: "Web Development Internship",
     period: "6 Months",
     details: [
-      "Worked as a MERN Stack Developer intern, building and improving full-stack web applications.",
-      "Developed responsive frontend interfaces and integrated them with backend APIs for smooth user experiences.",
-      "Collaborated on database modeling, API development, and feature implementation using MongoDB, Express, React, and Node.js.",
+      "Worked as a MERN Stack Developer intern, developing and maintaining full-stack web applications.",
+      "Built clean, responsive UI components in React and integrated them with Node.js/Express REST APIs.",
+      "Collaborated on database schema design in MongoDB, implementing data validation and authentication flows.",
+      "Participated in agile code reviews, debugging, and optimizing web performance.",
     ],
   },
   {
-    role: "AI-Powered Decoration Business Platform",
-    company: "Balloon Decoration Business",
+    role: "Full-Stack & AI Solutions Developer",
+    company: "Freelance / Client Solution",
     period: "Project Work",
     details: [
-      "Worked on an AI-powered project for a balloon decoration business to improve customer support and booking flow.",
-      "Developed frontend features using React and Tailwind CSS to create a modern, user-friendly interface.",
-      "Integrated AI-powered assistance using Gemini 2.5 Flash to support customer queries and automate business interactions.",
+      "Engineered an automated customer booking and support platform for a local event decoration business.",
+      "Created a responsive frontend using React and modern CSS, enhancing user booking convenience.",
+      "Integrated Gemini AI API to answer customer inquiries in real time, decreasing manual administrative overhead.",
+      "Configured automated deployments and CI/CD pipelines to ensure high availability.",
     ],
   },
 ];
@@ -26,10 +29,24 @@ const experienceData = [
 const Experience = () => {
   return (
     <section className="experience-container" id="experience">
-      <h2>EXPERIENCE</h2>
+      <motion.h2
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5 }}
+      >
+        EXPERIENCE
+      </motion.h2>
       <div className="experience-cards">
         {experienceData.map((item, idx) => (
-          <div className="experience-card" key={idx}>
+          <motion.div
+            className="experience-card"
+            key={idx}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: idx * 0.2, ease: "easeOut" }}
+          >
             <h3>{item.role}</h3>
             <h4>{item.company}</h4>
             <span className="experience-period">{item.period}</span>
@@ -38,7 +55,7 @@ const Experience = () => {
                 <li key={i}>{detail}</li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

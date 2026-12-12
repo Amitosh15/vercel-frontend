@@ -1,44 +1,56 @@
 import "./Projects.css";
 import { useState } from "react";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { motion } from "motion/react";
 
 const projectData = [
   {
-    title: "AI-Powered Event Decoration Booking & Management Platform",
+    title: "AI-Powered Event Decoration Platform",
     description:
-      "A full-stack AI-powered platform for a balloon decoration business, enabling customers to browse event packages, interact with an AI assistant, and book services online. Implemented AI-driven customer support and business management agents using Google Gemini, improving customer engagement and reducing manual administrative effort. Enhanced software reliability by implementing automated end-to-end testing and CI/CD workflows, ensuring faster and more stable deployments.",
-    link: "#",
+      "A full-stack AI-powered booking platform enabling customers to browse event packages, interact with an AI assistant, and book services online. Integrated Google Gemini API for automated inquiry resolution, coupled with automated CI/CD workflows for reliable releases.",
+    githubUrl: "https://github.com/Amitosh15",
+    liveUrl: "https://github.com/Amitosh15",
     languages: [
-      "HTML5",
-      "CSS3",
-      "Tailwind",
       "React",
-      "Node",
+      "Node.js",
       "Express",
-      "MongoDb",
-      "Claude",
+      "MongoDB",
+      "Tailwind CSS",
+      "Gemini AI",
+      "CI/CD",
     ],
   },
   {
     title: "Business Management Platform",
     description:
-      "A Full-Stack Business Management Web Application that integrates employee management, attendance tracking, leave management, and inventory operations into a single platform. Improved security through JWT-based authentication, custom middleware, protected routes, and secure login features. Implemented CI/CD pipelines to automate build, testing, and deployment processes for faster and more reliable releases. Delivered the project using Agile practices with Jira and enhanced development productivity using AI-powered tools such as GitHub Copilot and Claude Code.",
-    languages: ["Wordpress", "Elementor", "Plugins"],
+      "A full-stack enterprise web application integrating employee attendance tracking, leave requests, and inventory operations. Built with JWT authentication, custom middleware, and protected routing. Followed Agile methodologies with CI/CD automation.",
+    githubUrl: "https://github.com/Amitosh15",
+    liveUrl: "https://github.com/Amitosh15",
+    languages: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Tailwind CSS",
+      "REST API",
+    ],
   },
-  // {
-  //   title: "Full-stack E-commerce Clothing Platform",
-  //   description:
-  //     "A full-stack e-commerce clothing platform that provides a smooth and user-friendly shopping experience. Users can browse products, apply filters, manage shopping carts, and place orders securely. Built responsive and reusable frontend components using React and integrated REST APIs for seamless data communication between the frontend and backend.",
-  //   languages: [
-  //     "HTML",
-  //     "CSS",
-  //     "JavaScript",
-  //     "Tailwind",
-  //     "React",
-  //     "MongoDb",
-  //     "Node",
-  //     "Express",
-  //   ],
-  // },
+  {
+    title: "Full-Stack E-Commerce Platform",
+    description:
+      "A responsive e-commerce web application featuring dynamic catalog filtering, cart management, user authentication, and secure checkout flow. Integrated RESTful backend services with MongoDB persistence and optimized React state management.",
+    githubUrl: "https://github.com/Amitosh15",
+    liveUrl: "https://github.com/Amitosh15",
+    languages: [
+      "React",
+      "Redux",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Tailwind CSS",
+    ],
+  },
 ];
 
 const Projects = () => {
@@ -54,7 +66,14 @@ const Projects = () => {
 
   return (
     <section className="projects-container" id="projects">
-      <h2>PROJECTS</h2>
+      <motion.h2
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5 }}
+      >
+        PROJECTS
+      </motion.h2>
       <div className="projects-cards">
         {projectData.map((project, idx) => {
           const isExpanded = expandedCards[idx];
@@ -65,14 +84,21 @@ const Projects = () => {
               : `${project.description.slice(0, characterLimit)}...`;
 
           return (
-            <div className="project-card" key={idx}>
+            <motion.div
+              className="project-card"
+              key={idx}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: idx * 0.18, ease: "easeOut" }}
+            >
               <h3>{project.title}</h3>
               <p className="project-description">{displayText}</p>
 
               {isLongText && (
                 <button
                   type="button"
-                  className="project-btn"
+                  className="project-btn-toggle"
                   onClick={() => toggleExpanded(idx)}
                 >
                   {isExpanded ? "Read Less" : "Read More"}
@@ -86,7 +112,30 @@ const Projects = () => {
                   </span>
                 ))}
               </div>
-            </div>
+
+              <div className="project-links">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link-btn"
+                  >
+                    <FaGithub /> GitHub
+                  </a>
+                )}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link-btn project-link-demo"
+                  >
+                    <FaExternalLinkAlt /> Live Demo
+                  </a>
+                )}
+              </div>
+            </motion.div>
           );
         })}
       </div>

@@ -1,8 +1,8 @@
-/* Ensure the root and body take up the full screen height */
+/* Ensure the root and body take up at least the full screen height */
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
 }
 

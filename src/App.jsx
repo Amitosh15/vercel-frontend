@@ -1,61 +1,51 @@
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
-import { Outlet } from "react-router-dom";
 import "./App.css";
 
 import About from "./pages/About/About";
 import Education from "./pages/Education/Education";
+import Experience from "./pages/Experience/Experience";
 import Certification from "./pages/Certification/Certification";
 import Skills from "./pages/Skills/Skills";
 import Project from "./pages/Projects/Projects";
 import Contact from "./pages/Contact/Contact";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const App = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const location = useLocation();
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
+    const target = location.hash
+      ? location.hash.replace("#", "")
+      : location.pathname.replace("/", "");
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    if (target && target !== "" && target !== "about") {
+      const el = document.getElementById(target);
+      if (el) {
+        // Small delay to ensure DOM is ready on initial mount
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth" });
+        }, 50);
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [location]);
+
   return (
     <div className="app-container">
-      {isMobile ? (
-        <>
-          <Navbar isMobile={isMobile} />
-          <section>
-            <About />
-          </section>
-          <section>
-            <Education />
-          </section>
-          <section>
-            <Certification />
-          </section>
-          <section>
-            <Skills />
-          </section>
-          <section>
-            <Project />
-          </section>
-          <section>
-            <Contact />
-          </section>
-          <Footer />
-        </>
-      ) : (
-        <>
-          <Navbar />
-          <main className="main-content">
-            <Outlet />
-          </main>
-          <Footer />
-        </>
-      )}
+      <Navbar />
+      <main className="main-content">
+        <About />
+        <Education />
+        <Experience />
+        <Certification />
+        <Skills />
+        <Project />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 };
