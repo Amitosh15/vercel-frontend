@@ -3,26 +3,38 @@ import { motion } from "motion/react";
 
 const experienceData = [
   {
-    role: "MERN Stack Developer Intern",
-    company: "Web Development Internship",
-    period: "6 Months",
-    details: [
-      "Worked as a MERN Stack Developer intern, developing and maintaining full-stack web applications.",
-      "Built clean, responsive UI components in React and integrated them with Node.js/Express REST APIs.",
-      "Collaborated on database schema design in MongoDB, implementing data validation and authentication flows.",
-      "Participated in agile code reviews, debugging, and optimizing web performance.",
-    ],
-  },
-  {
-    role: "Full-Stack & AI Solutions Developer",
-    company: "Freelance / Client Solution",
-    period: "Project Work",
-    details: [
-      "Engineered an automated customer booking and support platform for a local event decoration business.",
-      "Created a responsive frontend using React and modern CSS, enhancing user booking convenience.",
-      "Integrated Gemini AI API to answer customer inquiries in real time, decreasing manual administrative overhead.",
-      "Configured automated deployments and CI/CD pipelines to ensure high availability.",
-    ],
+    role: "Full-Stack Developer",
+    period: "3 Years of Professional Experience",
+    summary: (
+      <>
+        Full-Stack Developer with{" "}
+        <span className="experience-highlight">3 years</span> of professional
+        experience building, securing, and deploying web applications. Strong
+        expertise in end-to-end{" "}
+        <span className="experience-highlight">
+          frontend and backend engineering
+        </span>
+        , specializing in responsive user interfaces, secure{" "}
+        <span className="experience-highlight">JWT-based authentication</span>,{" "}
+        <span className="experience-highlight">bcrypt</span> password hashing,
+        and custom middleware for{" "}
+        <span className="experience-highlight">
+          Role-Based Access Control (RBAC)
+        </span>
+        . Skilled in designing clean{" "}
+        <span className="experience-highlight">RESTful APIs</span> and
+        optimizing development workflows by using AI tools like{" "}
+        <span className="experience-highlight">Claude</span>,{" "}
+        <span className="experience-highlight">GitHub Copilot</span>. Hands-on
+        experience configuring{" "}
+        <span className="experience-highlight">CI/CD pipelines</span> for
+        automated testing and continuous, reliable{" "}
+        <span className="experience-highlight">cloud deployment</span>. Adept at
+        working in <span className="experience-highlight">Agile</span>{" "}
+        environments and collaborating with cross-functional teams and
+        stakeholders to deliver high-impact software solutions.
+      </>
+    ),
   },
 ];
 
@@ -48,13 +60,8 @@ const Experience = () => {
             transition={{ duration: 0.6, delay: idx * 0.2, ease: "easeOut" }}
           >
             <h3>{item.role}</h3>
-            <h4>{item.company}</h4>
             <span className="experience-period">{item.period}</span>
-            <ul>
-              {item.details.map((detail, i) => (
-                <li key={i}>{detail}</li>
-              ))}
-            </ul>
+            <p className="experience-summary">{item.summary}</p>
           </motion.div>
         ))}
       </div>

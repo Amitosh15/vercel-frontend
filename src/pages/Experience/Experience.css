@@ -36,10 +36,10 @@
     text-align: left;
     border-radius: 16px;
     box-shadow: 0 4px 24px rgba(0, 191, 255, 0.08);
-    padding: 2rem 1.5rem;
+    padding: 2.25rem 2rem;
     border: 2px solid rgba(0, 191, 255, 0.15);
-    width: 380px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 740px;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -70,16 +70,16 @@
     font-size: 0.9rem;
 }
 
-.experience-card ul {
+.experience-summary {
     margin: 0;
-    padding-left: 1.2rem;
     color: #d0d0d0;
-    line-height: 1.7;
-    font-size: 0.95rem;
+    line-height: 1.8;
+    font-size: 1rem;
 }
 
-.experience-card li {
-    margin-bottom: 0.5rem;
+.experience-highlight {
+    color: #00bfff;
+    font-weight: 600;
 }
 
 @media screen and (max-width: 480px) {

@@ -1,18 +1,25 @@
+.about-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .about-image {
-    width: 400px;
-    height: 400px;
+    width: 340px;
+    height: 420px;
     object-fit: cover;
-    border-radius: 50%;
+    object-position: top center;
+    border-radius: 20px;
     border: 2px solid #00bfff;
-    max-width: 90vw;
-    max-height: 90vw;
-    box-shadow: 0 2px 24px rgba(0, 191, 255, 0.3);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    max-width: 85vw;
+    transform: rotate(3deg);
+    box-shadow: 0 8px 28px rgba(0, 191, 255, 0.25), 0 0 16px rgba(255, 0, 204, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .about-image:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 191, 255, 0.25), 0 0 16px 2px #00bfff80;
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 12px 36px 0 rgba(0, 191, 255, 0.35), 0 0 20px 2px #00bfff80;
     border-color: #00bfff;
 }
 
@@ -90,10 +97,9 @@ p {
     }
 
     .about-image {
-        width: 250px;
-        height: 250px;
+        width: 240px;
+        height: 300px;
         max-width: 70vw;
-        max-height: 70vw;
     }
 
     .main-text span {
@@ -135,9 +141,8 @@ p {
 
     .about-image {
         width: 200px;
-        height: 200px;
-        max-width: 90vw;
-        max-height: 90vw;
+        height: 250px;
+        max-width: 80vw;
     }
 
     .main-text button {

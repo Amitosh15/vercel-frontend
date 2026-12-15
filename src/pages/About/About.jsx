@@ -43,15 +43,19 @@ const Home = () => {
             </a>
           </div>
         </motion.div>
-        <motion.img
-          src={profileImg}
-          className="about-image"
-          alt="Amitosh Kashyap - MERN Stack Developer"
+        <motion.div
+          className="about-image-wrapper"
           initial={{ opacity: 0, x: 60, scale: 0.9 }}
           whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-        />
+        >
+          <img
+            src={profileImg}
+            className="about-image"
+            alt="Amitosh Kashyap - MERN Stack Developer"
+          />
+        </motion.div>
       </div>
     </section>
   );

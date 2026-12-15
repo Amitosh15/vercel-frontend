@@ -7,9 +7,17 @@ import {
   FaNodeJs,
   FaGitAlt,
   FaBootstrap,
-  FaFigma,
+  FaGithub,
 } from "react-icons/fa";
-import { SiMongodb, SiRedux, SiExpress, SiTailwindcss } from "react-icons/si";
+import {
+  SiMongodb,
+  SiRedux,
+  SiExpress,
+  SiTailwindcss,
+  SiClaude,
+  SiGithubcopilot,
+  SiGithubactions,
+} from "react-icons/si";
 import { motion } from "motion/react";
 
 const skillsList = [
@@ -23,8 +31,11 @@ const skillsList = [
   { icon: <SiRedux color="#764abc" />, name: "Redux" },
   { icon: <FaBootstrap color="#7952b3" />, name: "Bootstrap" },
   { icon: <SiTailwindcss color="#06b6d4" />, name: "Tailwind CSS" },
-  { icon: <FaFigma color="#a259ff" />, name: "Figma" },
   { icon: <FaGitAlt color="#f34f29" />, name: "Git" },
+  { icon: <FaGithub color="#fff" />, name: "GitHub" },
+  { icon: <SiGithubactions color="#2088ff" />, name: "CI/CD" },
+  { icon: <SiClaude color="#d97757" />, name: "Claude" },
+  { icon: <SiGithubcopilot color="#fff" />, name: "GitHub Copilot" },
 ];
 
 const Skills = () => {
