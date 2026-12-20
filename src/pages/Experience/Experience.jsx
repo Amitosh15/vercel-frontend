@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 const experienceData = [
   {
     role: "Full-Stack Developer",
-    period: "3 Years of Professional Experience",
+    period: "2 Years of Professional Experience",
     summary: (
       <>
         Full-Stack Developer with{" "}

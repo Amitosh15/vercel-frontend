@@ -1,54 +1,49 @@
 import "./Projects.css";
 import { useState } from "react";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { motion } from "motion/react";
 
 const projectData = [
   {
     title: "AI-Powered Event Decoration Platform",
     description:
-      "A full-stack AI-powered booking platform enabling customers to browse event packages, interact with an AI assistant, and book services online. Integrated Google Gemini API for automated inquiry resolution, coupled with automated CI/CD workflows for reliable releases.",
-    githubUrl: "https://github.com/Amitosh15",
-    liveUrl: "https://github.com/Amitosh15",
+      "A full-stack AI-powered platform for a balloon decoration business enabling customers to browse event packages, interact with an AI assistant, and book services online. Built frontend features with React/Next.js and Tailwind CSS, FastAPI backend services, Google Gemini 2.5 Flash AI agents for customer support and admin operations, and automated CI/CD workflows.",
     languages: [
       "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
+      "Next.js",
       "Tailwind CSS",
-      "Gemini AI",
+      "FastAPI",
+      "Gemini 2.5 Flash",
+      "GitLab",
       "CI/CD",
     ],
   },
   {
-    title: "Business Management Platform",
+    title: "Online Grocery & Inventory Platform (Backend)",
     description:
-      "A full-stack enterprise web application integrating employee attendance tracking, leave requests, and inventory operations. Built with JWT authentication, custom middleware, and protected routing. Followed Agile methodologies with CI/CD automation.",
-    githubUrl: "https://github.com/Amitosh15",
-    liveUrl: "https://github.com/Amitosh15",
+      "A secure MERN stack grocery e-commerce and real-time inventory management platform. Implemented JWT-based session handling, bcrypt password hashing, and custom middleware for protected routes and admin authorization, connecting backend authentication states with private React routes using Agile/Scrum practices, Jira, and Claude Haiku.",
     languages: [
-      "React",
       "Node.js",
-      "Express",
+      "Express.js",
       "MongoDB",
       "JWT",
-      "Tailwind CSS",
+      "bcrypt",
+      "React",
       "REST API",
+      "Jira",
     ],
   },
   {
-    title: "Full-Stack E-Commerce Platform",
+    title: "E-Commerce Clothing & Admin Panel (Frontend)",
     description:
-      "A responsive e-commerce web application featuring dynamic catalog filtering, cart management, user authentication, and secure checkout flow. Integrated RESTful backend services with MongoDB persistence and optimized React state management.",
-    githubUrl: "https://github.com/Amitosh15",
-    liveUrl: "https://github.com/Amitosh15",
+      "Collaborated on a full-stack e-commerce clothing platform enabling product browsing, filtering, cart management, and order placement. Designed and built a comprehensive admin panel with an interactive dashboard for product CRUD, order tracking, and user account management using React, Redux, Tailwind CSS, Jira, GitHub Copilot, and Claude Haiku.",
     languages: [
       "React",
       "Redux",
-      "Node.js",
-      "Express",
-      "MongoDB",
+      "JavaScript",
       "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Jira",
     ],
   },
 ];
@@ -85,7 +80,7 @@ const Projects = () => {
 
           return (
             <motion.div
-              className="project-card"
+              className={`project-card${isExpanded ? " expanded" : ""}`}
               key={idx}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -111,29 +106,6 @@ const Projects = () => {
                     {lang}
                   </span>
                 ))}
-              </div>
-
-              <div className="project-links">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link-btn"
-                  >
-                    <FaGithub /> GitHub
-                  </a>
-                )}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link-btn project-link-demo"
-                  >
-                    <FaExternalLinkAlt /> Live Demo
-                  </a>
-                )}
               </div>
             </motion.div>
           );
