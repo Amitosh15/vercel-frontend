@@ -8,7 +8,7 @@ const experienceData = [
     summary: (
       <>
         Full-Stack Developer with{" "}
-        <span className="experience-highlight">3 years</span> of professional
+        <span className="experience-highlight">2 years</span> of professional
         experience building, securing, and deploying web applications. Strong
         expertise in end-to-end{" "}
         <span className="experience-highlight">
